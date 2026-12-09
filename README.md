@@ -70,7 +70,7 @@ An abbreviated exchange in rules mode:
 
 The first [1] links to the U.S. Department of Energy entry. The follow-up numbers its own sources, starting with the IEA’s Global EV Outlook 2024.
 
-For a follow-up that needs fresh evidence, ask “What are the risks of AI in education?” followed by “Will this affect how children thinking?” The agent retrieves evidence on critical thinking and independent learning. A high-school math study supports the finding about unaided performance. Its results are limited to the measured math performance. Ask an unrelated question such as “Chicken burger” and then repeat the follow-up to see the agent recover the last successful research topic. [High-school math study](https://doi.org/10.1073/pnas.2422633122)
+For a follow-up that needs fresh evidence, ask “What are the risks of AI in education?” followed by “Will this affect how children thinking?” The agent retrieves evidence on critical thinking and independent learning. A high-school math study supports the finding about unaided performance. Its results are limited to the measured math performance. Ask an unrelated question such as “Chicken burger” and then repeat the follow-up to see the agent recover the last successful research topic. [High-school math study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/)
 
 The corpus covers AI in education, renewable energy, cybersecurity, electric vehicles, remote work, blockchain, climate change, and healthcare AI. Each offline web result is an editorial paraphrase associated with a linked publication. Local research notes are original explanatory documents with line references. Citations show what the agent actually retrieved. Scores are retrieval heuristics on a 0–1 scale.
 

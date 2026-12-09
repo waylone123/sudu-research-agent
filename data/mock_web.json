@@ -24,7 +24,7 @@
   },
   {
     "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
-    "url": "https://doi.org/10.1073/pnas.2422633122",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/",
     "snippet": "A high-school field experiment measured how AI tutors with different safeguards affected math practice and subsequent unaided performance.",
     "content": "In one high-school math experiment, students who used an unrestricted AI tutor during practice performed worse when solving problems independently afterward than students who had practiced without AI. A tutor designed to safeguard learning largely mitigated the drop in students’ independent problem solving. The study measured math performance in a specific classroom setting and cannot establish effects on children’s long-term cognitive development.",
     "tags": [

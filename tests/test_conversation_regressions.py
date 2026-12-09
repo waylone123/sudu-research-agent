@@ -65,7 +65,7 @@ def test_reported_sequence_keeps_successful_topic_and_retrieves_specific_evidenc
         }
         assert all(actual_tools[name] > 0 for name in ("web_search", "document_retrieval", "summarizer"))
         assert len(runtime.history("demo")["messages"]) == 18
-        assert any(source["url"] == "https://doi.org/10.1073/pnas.2422633122" for source in recovered["sources"])
+        assert any(source["url"] == "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232635/" for source in recovered["sources"])
         findings = CITATION.findall(recovered["answer"])
         assert findings
         for finding, number in findings:
