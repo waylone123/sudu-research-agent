@@ -1,5 +1,5 @@
 """Environment-backed settings shared by the web app and the CLI."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 import os
 
@@ -14,8 +14,8 @@ class Settings:
     docs_dir: Path = ROOT / "data/docs"
     mock_file: Path = ROOT / "data/mock_web.json"
     state_db: Path = ROOT / "data/state.db"
-    tavily_key: str = ""
-    openai_key: str = ""
+    tavily_key: str = field(default="", repr=False)
+    openai_key: str = field(default="", repr=False)
     openai_model: str = "gpt-4o-mini"
 
     @classmethod

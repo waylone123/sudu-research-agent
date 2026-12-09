@@ -13,7 +13,7 @@ TOOL_ERROR = {"code": "tool_failure", "message": "The research tools could not f
 def research(state: ResearchState, registry: dict) -> dict:
     writer = get_stream_writer()
     attempt = state.get("retry_count", 0)
-    topic = state["current_topic"]
+    topic = state["research_topic"]
     plan = state["research_plan"]
     trace_calls: list[dict] = []
     collected = {tool: list(items) for tool, items in state.get("tool_results", {}).items()}
@@ -46,6 +46,15 @@ def research(state: ResearchState, registry: dict) -> dict:
 
     if attempt == 0:
         queries = plan["queries"]
+    elif plan["scope"]:
+        # Search alternative wording for the same detail; never broaden a scoped
+        # question to generic findings about the surrounding topic.
+        known_topic = topic if detect_topics(topic) else ""
+        detail = " ".join(plan["scope"])
+        queries = [
+            f"{known_topic} {detail} {plan['focus']}".strip()
+            if attempt == 1 else f"{known_topic} {state['user_input']} evidence".strip()
+        ]
     elif attempt == 1:
         queries = [f"{topic} {plan['focus']} evidence"] if detect_topics(topic) else [" ".join(sorted(keywords(topic)))]
     else:

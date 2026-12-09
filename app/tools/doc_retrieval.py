@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 
+from app.relevance import concept_terms, question_scope
 from app.state import Source
 from app.topics import FOCUS_TERMS, detect_topics, keywords, question_focus, words
 
@@ -14,6 +15,7 @@ def document_retrieval(query: str, *, directory: Path, limit: int = 5) -> list[S
     focus = question_focus(query)
     focus_terms = FOCUS_TERMS.get(focus, frozenset())
     topics = set(detect_topics(query))
+    scope = set(question_scope(query, topics))
     results = []
     for file in sorted(directory.iterdir()):
         if file.suffix.lower() not in {".md", ".txt"} or not file.is_file():
@@ -42,11 +44,17 @@ def document_retrieval(query: str, *, directory: Path, limit: int = 5) -> list[S
             if not passage or len(passage) < 45:
                 continue
             overlap = query_words & keywords(passage)
+            detail_hits = scope & concept_terms(passage)
             topic_match = bool(topics & file_topics)
-            if not topic_match and (not overlap or (len(overlap) < 2 and not overlap & keywords(title))):
+            if not topic_match and not (scope and scope <= detail_hits) and (
+                not overlap or (len(overlap) < 2 and not overlap & keywords(title))
+            ):
                 continue
             aspect = len(words(passage) & focus_terms)
-            score = min(0.98, (0.50 if topic_match else 0.18) + 0.29 * len(overlap) / max(1, len(query_words)) + 0.04 * min(aspect, 4))
+            score = min(0.98, (
+                (0.50 if topic_match else 0.18) + 0.29 * len(overlap) / max(1, len(query_words))
+                + 0.04 * min(aspect, 4) + 0.21 * len(detail_hits) / max(1, len(scope))
+            ))
             snippet = re.sub(r"\s+", " ", passage)[:300]
             results.append(Source(
                 title=title, url=None, reference=reference, tool="document_retrieval", origin="local_document",

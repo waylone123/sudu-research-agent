@@ -10,6 +10,7 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 
 from app.config import Settings
 from app.graph import GRAPH_RECURSION_LIMIT, build_graph
+from app.memory import successful_research
 
 
 def timestamp() -> str:
@@ -73,9 +74,7 @@ class ResearchRuntime:
             metadata = last.additional_kwargs
             result = {"answer": last.content, **metadata}
             now = timestamp()
-            title = (state.get("current_topic") or " ".join(message.split()) or "Untitled research")[:100]
-            if state.get("intent") == "invalid" and not state.get("current_topic"):
-                title = "Untitled research"
+            title = (state.get("current_topic") or "Untitled research")[:100]
             with self.saver.cursor() as cursor:
                 cursor.execute("""
                     INSERT INTO workspace_threads (id, title, topic, created_at, updated_at)
@@ -96,7 +95,7 @@ class ResearchRuntime:
         with self.lock(thread):
             state = self.graph.get_state(self.config(thread)).values
             messages = [message_payload(item) for item in state.get("messages", []) if isinstance(item, (HumanMessage, AIMessage))]
-            return {"thread_id": thread, "topic": state.get("current_topic", ""), "messages": messages}
+            return {"thread_id": thread, "topic": successful_research(state)["topic"], "messages": messages}
 
     def threads(self) -> list[dict]:
         with self.saver.cursor() as cursor:

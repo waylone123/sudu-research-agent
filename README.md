@@ -21,13 +21,13 @@ Copy .env.example to .env. Restart the server after editing it.
 
 | Setting | Behavior |
 |---|---|
-| OPENAI_API_KEY | Enables OpenAI search-phrase suggestions and evidence ordering. An unavailable provider or malformed model output falls back to deterministic rules. |
+| OPENAI_API_KEY | Enables OpenAI search-phrase suggestions with successful follow-up context, plus evidence ordering. An unavailable provider or malformed model output falls back to deterministic rules. |
 | OPENAI_MODEL | Defaults to gpt-4o-mini. Use a Chat Completions model that supports JSON object mode. |
 | TAVILY_API_KEY | Enables Tavily web search. Missing credentials, empty results, and provider errors fall back to bundled web summaries. |
 | RESEARCH_STATE_DB | Changes the SQLite location. Defaults to data/state.db. Leave this path unchanged across restarts to recover sessions. |
 | RESEARCH_DOCS_DIR and RESEARCH_MOCK_FILE | Override the document directory and mock database for a custom corpus. Relative overrides resolve from the process’s working directory. |
 
-The badge in the upper right shows the configured rules or LLM mode. Chat warnings identify model fallback. The source cards and tool details identify offline, Tavily, and document evidence.
+The badge in the upper right shows the configured rules or LLM mode. Chat warnings identify model fallback. The source cards and tool details identify offline, Tavily, and document evidence. Keep keys in the server environment or the ignored .env file.
 
 ## Demo
 
@@ -46,11 +46,13 @@ An abbreviated exchange in rules mode:
 
 The first [1] links to the U.S. Department of Energy entry. The follow-up numbers its own sources, starting with the IEA’s Global EV Outlook 2024.
 
+For a follow-up that needs fresh evidence, ask “What are the risks of AI in education?” followed by “Will this affect how children thinking?” The agent retrieves evidence on critical thinking and independent learning. A high-school math study supports the finding about unaided performance. Its results are limited to the measured math performance. Ask an unrelated question such as “Chicken burger” and then repeat the follow-up to see the agent recover the last successful research topic. [High-school math study](https://doi.org/10.1073/pnas.2422633122)
+
 The corpus covers AI in education, renewable energy, cybersecurity, electric vehicles, remote work, blockchain, climate change, and healthcare AI. Each offline web result is an editorial paraphrase associated with a linked publication. Local research notes are original explanatory documents with line references. Citations show what the agent actually retrieved. Scores are retrieval heuristics on a 0–1 scale.
 
 ## How it works
 
-FastAPI sends a question and thread ID into a compiled Python LangGraph. Planner classifies the turn and builds a search plan. Researcher runs the registered web search, document retrieval and summarizer tools. Evaluator checks relevance and requested perspectives, allowing at most two retries. Responder selects verbatim evidence sentences and numbers their sources. Error handler saves readable validation and retrieval errors. Both chat endpoints use the same graph and SQLite checkpointer. [Architecture and branch diagram](docs/architecture.md)
+FastAPI sends a question and thread ID into a compiled Python LangGraph. Planner distinguishes the proposed research topic from the last successful topic. It resets turn-local fields, resolves informal follow-ups, and asks for clarification when a reference has no clear subject. Researcher runs the registered web search, document retrieval and summarizer tools. Evaluator and Responder use the same evidence checks, including requested details and comparison angles. Responder cites evidence sentences and updates the successful topic only after it can answer. Error handler records explanations for validation, clarification, insufficient evidence, and tool failures. Both chat endpoints use the same graph and SQLite checkpointer. [Architecture and branch diagram](docs/architecture.md)
 
 The UI is a native HTML, CSS and JavaScript client with a responsive activity panel, citation navigation, light and dark themes, session management, copy and export. The Stop button ends live viewing. The server completes and saves the turn so it can be recovered by reopening the session.
 
@@ -69,6 +71,12 @@ The UI is a native HTML, CSS and JavaScript client with a responsive activity pa
 
 Thread IDs use 1–64 ASCII letters, digits, dashes, or underscores and begin with a letter or digit. Messages are limited to 2,000 characters. Workflow errors use an error object with code and message in the normal response or SSE done event. Invalid request bodies return HTTP 422 using the same error shape. Swagger UI is available at /docs.
 
+- **clarification_needed** asks the user to identify the subject or detail before research.
+- **no_results** means the available sources lacked evidence for the question after bounded retrieval.
+- **tool_failure** means the research tools failed to complete a usable retrieval.
+
+The topic field identifies the last successful research topic. A failed turn can display its attempted subject in the trace while keeping the successful topic for the next turn.
+
 ## Test and verify
 
 ~~~sh
@@ -81,7 +89,13 @@ curl -sN http://localhost:8000/api/chat/stream \
   -d '{"thread_id":"curl-demo","message":"What are the benefits of renewable energy?"}'
 ~~~
 
-Pytest covers every conditional branch, source grounding, persistence, tool exceptions, model fallback, API validation and SSE. Provider tests simulate provider responses and failures. [Demo script](docs/demo_script.md)
+Pytest covers conditional branches, the reported follow-up sequences, existing checkpoints, citation grounding, persistence, tool exceptions, provider fallback, API validation and SSE. The default suite uses the actual bundled tools and simulates provider responses. With credentials configured, run the opt-in smoke tests to call OpenAI and Tavily directly. Each provider test skips when its key is absent.
+
+~~~sh
+RESEARCH_LIVE_TESTS=1 python -m pytest -q -rs tests/test_live_providers.py
+~~~
+
+[Demo script](docs/demo_script.md)
 
 ## Repository layout
 
@@ -90,13 +104,15 @@ app/
   main.py        FastAPI, session routes and SSE
   graph.py       LangGraph routing and streaming instrumentation
   state.py       Typed state and message reducer
+  memory.py      Successful research context and legacy checkpoint recovery
+  relevance.py   Question scope and evidence vocabulary
   runtime.py     SQLite checkpoint and session lifecycle
   nodes/         Planner, researcher, evaluator, responder and error handler
   tools/         Registry, web search, document retrieval and summarizer
   static/        Browser client and locally bundled Inter font
 data/
   docs/          Eight English research notes
-  mock_web.json  Sixteen offline web summaries
+  mock_web.json  Seventeen offline web summaries
 docs/            Architecture, write-up and demo script
 tests/           Workflow, tool and API tests
 ~~~
@@ -104,7 +120,7 @@ tests/           Workflow, tool and API tests
 ## Common questions
 
 - **Can I demo without a key?** Yes. Leave both provider keys empty to use the bundled corpus and deterministic workflow.
-- **What if there is no evidence?** Use a more specific phrase, try an example topic, or add UTF-8 .md or .txt documents to data/docs. The agent reads the directory on each retrieval. A configured Tavily key extends web coverage.
+- **What if there is no evidence?** Ask a related question, try an example topic, or add UTF-8 .md or .txt documents to data/docs that cover the missing detail. The agent reads the directory on each retrieval. A configured Tavily key extends web coverage.
 - **Where is my history?** The browser remembers the selected thread ID. SQLite stores messages, citations, topic and activity. Use the same database after restarting. The database and .env are excluded from Git.
 - **Who can access sessions?** This is a single-user local demo. Anyone with access to the app can enumerate its sessions. Running it as a shared service would require authentication and per-user ownership.
-- **How much can it generalize?** The rules and offline search are English-first and keyword-based. The finite corpus works best for its eight topics. Evidence ordering and access to web results improve with providers configured, within the limits of retrieved excerpts.
+- **How much can it generalize?** Offline mode uses English-first matching with topic aliases, common paraphrases, and limited typo tolerance. It can ask for clarification or decline a specific claim even within a supported topic, such as cybersecurity costs at a named institution. Provider mode expands search and helps rewrite questions, while citations still depend on what the retrieved excerpts establish.

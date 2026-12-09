@@ -395,7 +395,7 @@ function renderAssistant(item, question) {
     const retry = button("Retry", "retry-button", "retry");
     retry.addEventListener("click", () => {
       if (pending) return;
-      if (["invalid_input", "no_results", "validation_error"].includes(item.error.code)) {
+      if (["invalid_input", "clarification_needed", "no_results", "validation_error"].includes(item.error.code)) {
         prompt.value = question;
         resizePrompt();
         prompt.focus();
@@ -556,7 +556,7 @@ $("show-graph").addEventListener("click", async () => {
   });
   const conditions = el("ul", "graph-conditions");
   [
-    "Planner → Error handler for invalid input. A follow-up with relevant saved evidence can go straight to Responder.",
+    "Planner → Error handler for invalid or unclear input. A follow-up with relevant saved evidence can go straight to Responder.",
     "Researcher → Evaluator after retrieval. Tool failures can trigger up to two retries.",
     "Evaluator → Responder when the evidence covers the question. Insufficient evidence triggers a revised search or a friendly error.",
   ].forEach((line) => conditions.append(el("li", "", line)));

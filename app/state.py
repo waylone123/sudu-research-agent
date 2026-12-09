@@ -27,13 +27,22 @@ class ResearchPlan(TypedDict):
     queries: list[str]
     focus: Literal["overview", "benefits", "risks", "comparison"]
     needs_both: bool
+    scope: list[str]
+
+
+class ResearchMemory(TypedDict):
+    topic: str
+    question: str
+    sources: list[Source]
 
 
 class ResearchState(TypedDict, total=False):
     user_input: str
     messages: Annotated[list[AnyMessage], add_messages]
     current_topic: str
-    intent: Literal["new_research", "follow_up", "invalid"]
+    research_topic: str
+    memory: ResearchMemory
+    intent: Literal["new_research", "follow_up", "ambiguous", "conversation", "invalid"]
     research_plan: ResearchPlan
     tool_results: dict[str, list[Source]]
     retrieved_sources: list[Source]

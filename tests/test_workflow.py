@@ -27,15 +27,17 @@ FOLLOW_UP = "What are their disadvantages?"
         ("\x00wind", "", "invalid", ""),
         ("?? $$ !!", "", "invalid", ""),
         ("AI", "", "invalid", ""),
-        (FOLLOW_UP, "", "invalid", ""),
+        (FOLLOW_UP, "", "ambiguous", ""),
     ],
 )
 def test_planner_intent(question, previous, intent, topic):
     result = plan_research(
-        {"user_input": question, "current_topic": previous}, LanguageModel(Settings()),
+        {"user_input": question, "memory": {"topic": previous, "question": "", "sources": []}},
+        LanguageModel(Settings()),
     )
     assert result["intent"] == intent
-    assert result.get("current_topic", previous) == topic
+    assert result["research_topic"] == topic
+    assert result["current_topic"] == previous
     if intent == "follow_up":
         assert all(topic in query for query in result["research_plan"]["queries"])
         assert result["reuse_evidence"] is False
@@ -45,6 +47,8 @@ def test_planner_intent(question, previous, intent, topic):
     "router,state,expected",
     [
         (after_planner, {"intent": "invalid"}, "invalid"),
+        (after_planner, {"intent": "ambiguous"}, "clarify"),
+        (after_planner, {"intent": "conversation"}, "reply"),
         (after_planner, {"intent": "follow_up", "reuse_evidence": True}, "reuse"),
         (after_planner, {"intent": "follow_up", "reuse_evidence": False}, "research"),
         (after_planner, {"intent": "new_research"}, "research"),

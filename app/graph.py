@@ -21,6 +21,10 @@ GRAPH_RECURSION_LIMIT = 14
 def after_planner(state: ResearchState) -> str:
     if state["intent"] == "invalid":
         return "invalid"
+    if state["intent"] == "ambiguous":
+        return "clarify"
+    if state["intent"] == "conversation":
+        return "reply"
     if state["intent"] == "follow_up" and state["reuse_evidence"]:
         return "reuse"
     return "research"
@@ -54,7 +58,7 @@ def instrument(name, node):
             "tools": update.pop("_trace_calls", []),
         }
         if name == "planner":
-            entry["topic"] = update.get("current_topic", state.get("current_topic", ""))
+            entry["topic"] = update["research_topic"] or update["current_topic"]
             entry["intent"] = update["intent"]
             entry["questions"] = update["research_plan"].get("questions", [])
             entry["reused_evidence"] = update["reuse_evidence"]
@@ -82,12 +86,13 @@ def build_graph(settings: Settings, checkpointer=None, registry=None):
         "researcher": partial(research, registry=registry),
         "evaluator": evaluate,
         "responder": partial(respond, model=model),
-        "error_handler": handle_error,
+        "error_handler": partial(handle_error, live_search=bool(settings.tavily_key)),
     }.items():
         builder.add_node(name, instrument(name, node))
     builder.add_edge(START, "planner")
     builder.add_conditional_edges("planner", after_planner, {
-        "invalid": "error_handler", "reuse": "responder", "research": "researcher",
+        "invalid": "error_handler", "clarify": "error_handler", "reply": "responder",
+        "reuse": "responder", "research": "researcher",
     })
     builder.add_conditional_edges("researcher", after_researcher, {
         "evaluate": "evaluator", "retry": "researcher", "failed": "error_handler",

@@ -4,6 +4,8 @@ Educators can use language models to draft practice questions, propose alternati
 
 A common limitation is that generated explanations may contain errors delivered with fluent language. A tutor that answers every question directly can also reduce opportunities for students to practice recalling and applying concepts independently. Teachers can assign students to check claims against course materials and use prompts that ask the system to offer hints, explanations, or additional practice. Important grading decisions should remain subject to human judgment and an appeal process.
 
+When AI tools provide completed answers before a first attempt, students get fewer opportunities to practice reasoning through a problem independently. Asking students to explain how they checked an AI answer gives them a way to practice critical thinking. Short-term studies of students’ performance on classroom tasks cannot establish effects on children’s long-term cognitive development.
+
 Student privacy is another concern. Depending on the service and its settings, prompts can be logged or used to improve the product. Schools should understand what data the vendor collects, whether it retains data, and how administrators can enforce access and deletion. A school can design a pilot around fictional examples or approved materials and train staff to avoid entering identifying information in consumer tools.
 
 Access differs by household, language, school bandwidth, and accessibility needs. An adoption plan can improve access through shared devices and by providing equivalent ways to complete assignments. Model quality may vary across languages and subject areas, so educators should try the tool with material that reflects the students and instructional contexts it will serve.

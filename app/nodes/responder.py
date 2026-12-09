@@ -5,8 +5,7 @@ from langchain_core.messages import AIMessage
 
 from app.llm import FALLBACK_WARNING, LanguageModel, ModelUnavailable
 from app.state import ResearchState, Source
-from app.tools.summarizer import evidence_notes
-from app.topics import detect_topics
+from app.tools.summarizer import planned_notes, summarize
 
 
 def markdown_text(value: str) -> str:
@@ -15,15 +14,17 @@ def markdown_text(value: str) -> str:
 
 
 def respond(state: ResearchState, model: LanguageModel) -> dict:
-    topic = state["current_topic"]
+    if state["intent"] == "conversation":
+        answer = state["final_answer"]
+        metadata = {"sources": [], "topic": state["current_topic"], "warnings": [], "error": None}
+        return {"messages": [AIMessage(content=answer, additional_kwargs=metadata)]}
+
+    topic = state["research_topic"]
     question = state["user_input"]
     plan = state["research_plan"]
-    sources = [source for source in state["retrieved_sources"] if source["score"] >= 0.34]
-    sections = (
-        [("Benefits and impact", "benefits"), ("Costs and limitations", "risks")]
-        if plan["needs_both"] else [(None, plan["focus"])]
-    )
+    sources = state["retrieved_sources"]
     selected: list[Source] = []
+    citation_numbers: dict[tuple[str, str | None, str | None], int] = {}
     warnings = list(state.get("warnings", []))
     if state.get("reuse_evidence"):
         introduction = "Using the sources from this conversation."
@@ -31,23 +32,10 @@ def respond(state: ResearchState, model: LanguageModel) -> dict:
         introduction = f"Here’s what the retrieved evidence says about **{markdown_text(topic)}**."
     body = [introduction, "", "## Key Findings"]
 
-    groups = []
-    for index, (heading, focus) in enumerate(sections):
-        limit = 2 if heading else 4
-        evidence_query = plan["questions"][index] if plan["needs_both"] else question
-        topics = detect_topics(topic)
-        if len(topics) >= 2:
-            for name in topics:
-                matches = [
-                    source for source in sources
-                    if name in detect_topics(source["title"] + " " + source["content"])
-                ]
-                groups.append((name, evidence_notes(matches, evidence_query, focus, limit=2)))
-        else:
-            groups.append((heading, evidence_notes(sources, evidence_query, focus, limit=limit)))
+    groups = planned_notes(sources, question, topic, plan)
     # The model can order preselected findings. Only literal evidence and programmatic citations are rendered.
     orderings = [list(range(len(notes))) for _, notes in groups]
-    if model.enabled:
+    if model.enabled and FALLBACK_WARNING not in warnings:
         try:
             payload = [
                 {"heading": heading, "findings": [sentence for _, sentence in notes]}
@@ -74,9 +62,11 @@ def respond(state: ResearchState, model: LanguageModel) -> dict:
             body.extend(["", f"### {heading}"])
         for index in indices:
             source, sentence = notes[index]
-            if source not in selected:
+            identity = (source["tool"], source["url"], source["reference"])
+            if identity not in citation_numbers:
                 selected.append(source)
-            body.append(f"- {markdown_text(sentence)} [{selected.index(source) + 1}]")
+                citation_numbers[identity] = len(selected)
+            body.append(f"- {markdown_text(sentence)} [{citation_numbers[identity]}]")
 
     answer = "\n".join(body)
     citations = [
@@ -84,5 +74,10 @@ def respond(state: ResearchState, model: LanguageModel) -> dict:
         for source in selected
     ]
     metadata = {"sources": citations, "topic": topic, "warnings": warnings, "error": None}
-    return {"final_answer": answer, "warnings": warnings,
-            "messages": [AIMessage(content=answer, additional_kwargs=metadata)]}
+    previous = state["memory"]
+    prior_sources = previous["sources"] if previous["topic"] == topic else []
+    memory = {"topic": topic, "question": question, "sources": summarize([*sources, *prior_sources])[:24]}
+    return {
+        "final_answer": answer, "warnings": warnings, "current_topic": topic, "memory": memory,
+        "messages": [AIMessage(content=answer, additional_kwargs=metadata)],
+    }
