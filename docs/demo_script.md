@@ -1,5 +1,7 @@
 # Demo script
 
+[Download the demo video (MP4, English captions)](https://github.com/waylone123/sudu-research-agent/releases/download/demo-v1/SuDu-Research-Desk-Demo-English.mp4) · 1 minute 15 seconds
+
 Allow about four minutes. Start Uvicorn from the repository root with both API keys empty, then open [http://localhost:8000](http://localhost:8000).
 
 1. **Show multi-step research.** Click **Cybersecurity** or submit “Research the impact of cybersecurity on businesses and compare it with its costs.” Open **Research plan** in Agent Activity to show the benefit and cost subquestions. Expand web_search, document_retrieval and summarizer entries to show parameters, hit counts and elapsed times. Open a numbered citation and show its source card.
