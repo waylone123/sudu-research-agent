@@ -72,10 +72,26 @@ function toast(message) {
   toastTimer = setTimeout(() => { $("toast").hidden = true; }, 3800);
 }
 
+async function responseBody(response) {
+  if (!response.headers.get("content-type")?.includes("application/json")) return null;
+  return response.json().catch(() => null);
+}
+
+async function requestError(response) {
+  const payload = await responseBody(response);
+  const message = response.status === 401
+    ? "Sign in to the preview again, then retry."
+    : "Couldn’t reach the research service. Please try again.";
+  const error = new Error(payload?.error?.message || message);
+  error.code = payload?.error?.code;
+  return error;
+}
+
 async function api(path, options) {
   const response = await fetch("/api" + path, options);
-  const body = await response.json();
-  if (!response.ok) throw new Error(body.error?.message || "The request could not be completed.");
+  if (!response.ok) throw await requestError(response);
+  const body = await responseBody(response);
+  if (!body) throw new Error("The research service returned an unexpected response. Please try again.");
   return body;
 }
 
@@ -604,11 +620,8 @@ function setBusy(busy) {
 }
 
 async function readEvents(response, onEvent) {
-  if (!response.ok) {
-    const payload = await response.json();
-    const error = new Error(payload.error?.message || "The request could not be completed.");
-    error.code = payload.error?.code;
-    throw error;
+  if (!response.ok || !response.headers.get("content-type")?.includes("text/event-stream")) {
+    throw await requestError(response);
   }
   const reader = response.body.getReader();
   const decode = new TextDecoder();
