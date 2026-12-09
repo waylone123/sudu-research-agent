@@ -1,0 +1,11 @@
+# AI in education and classroom practice
+
+Educators can use language models to draft practice questions, propose alternative explanations, and adapt the reading level of classroom materials. Such use may reduce the time required to produce a first draft, giving teachers more room to review student work and plan instruction. Students may benefit from guided practice and timely feedback if the tool matches the curriculum and teachers can see how it is being used.
+
+A common limitation is that generated explanations may contain errors delivered with fluent language. A tutor that answers every question directly can also reduce opportunities for students to practice recalling and applying concepts independently. Teachers can assign students to check claims against course materials and use prompts that ask the system to offer hints, explanations, or additional practice. Important grading decisions should remain subject to human judgment and an appeal process.
+
+Student privacy is another concern. Depending on the service and its settings, prompts can be logged or used to improve the product. Schools should understand what data the vendor collects, whether it retains data, and how administrators can enforce access and deletion. A school can design a pilot around fictional examples or approved materials and train staff to avoid entering identifying information in consumer tools.
+
+Access differs by household, language, school bandwidth, and accessibility needs. An adoption plan can improve access through shared devices and by providing equivalent ways to complete assignments. Model quality may vary across languages and subject areas, so educators should try the tool with material that reflects the students and instructional contexts it will serve.
+
+A useful pilot starts with a limited goal such as helping teachers generate differentiated practice. Compare teacher preparation time, sample answer quality, and student performance with a baseline. Include a review of incorrect feedback and survey teachers and students about where the tool is helpful. Decisions about broader use can then consider the benefits alongside oversight costs, privacy risks, and the additional instructional support needed.

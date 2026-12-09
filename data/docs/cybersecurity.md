@@ -1,0 +1,11 @@
+# Cybersecurity in business operations and budgets
+
+Cybersecurity supports business continuity by reducing the chance that a compromise interrupts critical services. Multifactor authentication can reduce the risk of account takeover after passwords are stolen. Separating administrative access from routine use limits what a compromised account can reach. Tested backups and rehearsed recovery procedures can help a business restore important systems faster after a disruptive incident.
+
+The cost of a security program includes staff time, software, device replacement, training, and recurring testing. Some controls also add operational friction, such as extra authentication steps and delays when patching an old application. The highest-value investments depend on what the business would lose in an incident and on where it is most exposed. Organizations with limited resources can prioritize high-impact services and accounts with access to sensitive data.
+
+An incident impact estimate can include lost revenue, recovery work, contractual penalties, legal assistance, and customer notification. These costs vary by sector and incident type. A business can compare plausible loss ranges with the cost of a proposed control, using conservative assumptions about how much the control reduces the likelihood and impact of an incident. This comparison is especially useful when production downtime would affect contractual service commitments.
+
+Governance makes controls easier to sustain. Assigning owners to systems, identifying critical dependencies, and tracking remediation allow teams to measure progress. The NIST Cybersecurity Framework groups activities around governing, identifying, protecting, detecting, responding, and recovering. A small company can use these functions to build a shortlist of priorities without adopting an enterprise-sized tool suite.
+
+A useful budget discussion compares the improvements attainable with each additional investment. Restoring a backup during a rehearsal tests a different capability from confirming that a backup job ran. Tracking restoration time, patch coverage, and privileged access reviews gives leaders evidence of control performance. Insurance and vendor contracts can help transfer some financial risks, while the business still needs to understand its operating exposure and recovery obligations.

@@ -1,0 +1,11 @@
+# Blockchain and shared transaction records
+
+A blockchain is a sequence of blocks whose cryptographic links make changes to prior records detectable. A network follows rules for deciding which transactions enter the shared record. This can improve auditability when organizations need a shared history and have limited confidence in any one participant. Common applications include settlement records and supply-chain events that several organizations need to reconcile.
+
+The value of a shared record depends on the accuracy of the information submitted to it. A legitimate digital signature establishes which key authorized an entry, while the truth of a claim about a physical shipment depends on inspections, sensors, and other evidence outside the ledger. A system should define who can enter data, who can fix errors, and which parties are responsible for checking the inputs.
+
+Security and operational costs depend on the design. Public proof-of-work networks consume energy through competitive mining, while other consensus mechanisms have different resource requirements and trust assumptions. A permissioned system can simplify participation and improve throughput by limiting who runs the network. It still requires governance to resolve disputes and remove members that no longer meet access requirements.
+
+Privacy is a limitation when multiple parties maintain copies of a record. Personal or commercially sensitive data may be difficult to delete once replicated. A common design stores protected records elsewhere and publishes a reference or digest on the ledger. Access control, key rotation, and retention policies remain important because an exposed credential can permit unintended transactions or disclosure.
+
+Before choosing blockchain, a project team can identify the parties that need to write records, the required audit trail, and the frequency of disputes. A conventional database with signed logs can meet many single-operator requirements with lower complexity. A pilot with several independent organizations can compare transaction latency, correction procedures, participant onboarding costs, and how quickly each party can reconcile a disputed event. Results should be interpreted alongside the resources required to operate the proposed system.

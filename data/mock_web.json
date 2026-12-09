@@ -1,0 +1,193 @@
+[
+  {
+    "title": "Artificial Intelligence and the Future of Teaching and Learning",
+    "url": "https://files.eric.ed.gov/fulltext/ED631097.pdf",
+    "snippet": "The U.S. Department of Education discusses AI applications and oversight in teaching and learning.",
+    "content": "AI systems can support feedback and adaptive learning by identifying patterns in student work. The report highlights the risk of bias when models are applied to learners whose needs are poorly represented in the data. It recommends keeping educators involved in decisions about how AI systems are designed and used.",
+    "tags": [
+      "AI in education",
+      "teaching",
+      "classrooms",
+      "accessibility"
+    ]
+  },
+  {
+    "title": "UNESCO Guidance for Generative AI in Education and Research",
+    "url": "https://unesdoc.unesco.org/ark:/48223/pf0000386693",
+    "snippet": "UNESCO presents a human-centered approach to using generative AI in schools and research.",
+    "content": "Generative AI can help educators draft learning materials and explore new teaching approaches. Privacy and inequality are key risks when institutions introduce AI tools without clear safeguards or equitable access. The guidance calls for data protection and for institutions to assess whether tools are suitable for their students.",
+    "tags": [
+      "AI in education",
+      "generative AI",
+      "privacy"
+    ]
+  },
+  {
+    "title": "IEA — Renewables 2024",
+    "url": "https://www.iea.org/reports/renewables-2024",
+    "snippet": "An analysis of renewable deployment and the policies and conditions shaping it.",
+    "content": "Solar photovoltaics and wind account for much of the growth projected in renewable power capacity. Network constraints and long interconnection waits can delay new projects and reduce the electricity that reaches customers. Planning and investment in grids are important to realize the benefits of new capacity.",
+    "tags": [
+      "renewable energy",
+      "solar",
+      "wind",
+      "grid"
+    ]
+  },
+  {
+    "title": "IEA — Integrating Solar and Wind",
+    "url": "https://www.iea.org/reports/integrating-solar-and-wind",
+    "snippet": "The IEA examines how power systems can integrate more wind and solar generation.",
+    "content": "Flexibility measures such as demand response, storage, and interconnection can improve the integration of solar and wind power. Delays in adding flexibility and grid infrastructure can increase curtailment and limit emissions reductions. The measures a power system needs depend on its existing infrastructure and the share of generation from variable renewables.",
+    "tags": [
+      "renewable energy",
+      "generation costs",
+      "solar",
+      "wind"
+    ]
+  },
+  {
+    "title": "NIST Cybersecurity Framework 2.0",
+    "url": "https://doi.org/10.6028/NIST.CSWP.29",
+    "snippet": "A risk-management framework for organizations of different sizes and sectors.",
+    "content": "The framework helps businesses prioritize cybersecurity activities across governance, identification, protection, detection, response, and recovery. Organizations can compare their current cybersecurity outcomes with desired outcomes to prioritize improvements. A risk-based approach helps businesses allocate resources according to the importance of the services and assets they protect.",
+    "tags": [
+      "cybersecurity",
+      "business",
+      "risk management",
+      "governance"
+    ]
+  },
+  {
+    "title": "NIST — Small Business Quick-Start Guide",
+    "url": "https://doi.org/10.6028/NIST.SP.1300",
+    "snippet": "NIST explains how a small business can start managing cybersecurity risks.",
+    "content": "Multifactor authentication helps reduce the risk of stolen passwords leading to account compromise. Tested backups can improve recovery after disruptive incidents. Small businesses can use the Cybersecurity Framework to identify important assets and prioritize affordable actions.",
+    "tags": [
+      "cybersecurity",
+      "business",
+      "cost",
+      "resilience"
+    ]
+  },
+  {
+    "title": "U.S. Department of Energy — Electric Vehicle Benefits and Considerations",
+    "url": "https://afdc.energy.gov/fuels/electricity-benefits",
+    "snippet": "A summary of the efficiency, emissions, and practical considerations of electric vehicles.",
+    "content": "Battery electric vehicles have no tailpipe emissions, which can reduce local exhaust pollution. Electric drivetrains are efficient and can reduce some fuel and maintenance costs compared with conventional vehicles. Charging availability, electricity prices, and driving range affect the costs and convenience for different drivers.",
+    "tags": [
+      "electric vehicles",
+      "charging",
+      "operating costs",
+      "emissions"
+    ]
+  },
+  {
+    "title": "IEA — Global EV Outlook 2024",
+    "url": "https://www.iea.org/reports/global-ev-outlook-2024",
+    "snippet": "An analysis of electric vehicle deployment, affordability, batteries, and charging.",
+    "content": "An electric vehicle’s purchase price can be higher than that of a comparable combustion vehicle, even when operating costs are lower. A shortage of convenient charging is a barrier for some households, especially those without access to private parking. Battery supply chains, electricity generation, and vehicle use affect lifecycle impacts.",
+    "tags": [
+      "electric vehicles",
+      "purchase costs",
+      "charging",
+      "batteries"
+    ]
+  },
+  {
+    "title": "Hybrid working from home improves retention without damaging performance",
+    "url": "https://doi.org/10.1038/s41586-024-07500-2",
+    "snippet": "A randomized study of hybrid working at a large Chinese technology company.",
+    "content": "In a randomized trial at one technology company, a hybrid schedule improved job satisfaction and reduced quit rates. The study found no statistically detectable decline in measured performance or promotions under the tested schedule. Generalizing the benefits to other occupations depends on task design and the way hybrid work is implemented.",
+    "tags": [
+      "remote work",
+      "hybrid work",
+      "retention",
+      "productivity"
+    ]
+  },
+  {
+    "title": "OECD — Productivity gains from teleworking in the post COVID-19 era",
+    "url": "https://doi.org/10.1787/a5d52e99-en",
+    "snippet": "A policy analysis of telework, productivity, and worker well-being.",
+    "content": "Telework can improve productivity through fewer interruptions and reduced commuting time. Coordination and knowledge-sharing challenges can grow when remote work is poorly supported. Investment in digital infrastructure and management practices can reduce some risks while preserving flexibility.",
+    "tags": [
+      "remote work",
+      "telework",
+      "productivity",
+      "coordination"
+    ]
+  },
+  {
+    "title": "NIST — Blockchain Technology Overview",
+    "url": "https://doi.org/10.6028/NIST.IR.8202",
+    "snippet": "An introduction to distributed ledgers, cryptographic linking, and consensus models.",
+    "content": "Blockchains maintain shared records that make changes to prior blocks detectable. Their benefits depend on who can participate, how transactions are validated, and how disagreements are resolved. Proof-of-work consensus can involve substantial energy costs, while other consensus designs use different trust assumptions.",
+    "tags": [
+      "blockchain",
+      "distributed ledger",
+      "consensus",
+      "security"
+    ]
+  },
+  {
+    "title": "GAO — Blockchain: Emerging Technology Offers Benefits for Some Applications but Faces Challenges",
+    "url": "https://www.gao.gov/products/gao-22-104625",
+    "snippet": "GAO assesses potential uses, benefits, and challenges of blockchain.",
+    "content": "A blockchain can improve the ability of multiple participants to track transactions in a shared record. Keeping sensitive information private and integrating a ledger with existing systems can be challenges. The usefulness of blockchain depends on the needs of the application and how participants agree to govern the system.",
+    "tags": [
+      "blockchain",
+      "governance",
+      "auditability",
+      "interoperability"
+    ]
+  },
+  {
+    "title": "IPCC — AR6 Synthesis Report",
+    "url": "https://www.ipcc.ch/report/ar6/syr/",
+    "snippet": "The IPCC consolidates evidence on climate change, impacts, and response options.",
+    "content": "Human activities have unequivocally caused global warming, principally through greenhouse gas emissions. Every increment of warming increases multiple climate risks. Rapid emissions reductions can limit future warming, while adaptation helps reduce losses from climate hazards.",
+    "tags": [
+      "climate change",
+      "warming",
+      "adaptation",
+      "mitigation"
+    ]
+  },
+  {
+    "title": "NASA — The Effects of Climate Change",
+    "url": "https://science.nasa.gov/climate-change/effects/",
+    "snippet": "An overview of observed and projected effects of climate change.",
+    "content": "Observed effects include shrinking land ice, rising sea levels, and changes in the timing of seasonal events. Additional warming increases the risk of some extreme heat events. Future impacts depend in part on how much heat-trapping gas is emitted and how societies respond to changing conditions.",
+    "tags": [
+      "climate change",
+      "sea level",
+      "extreme heat",
+      "warming"
+    ]
+  },
+  {
+    "title": "WHO — Ethics and Governance of Artificial Intelligence for Health",
+    "url": "https://www.who.int/publications/i/item/9789240029200",
+    "snippet": "WHO provides principles for responsible use of AI in healthcare.",
+    "content": "AI can support diagnosis, health research, and public health planning. The WHO identifies risks such as bias, misuse of health data, and insufficient transparency. It recommends preserving human oversight and monitoring whether systems work for the intended populations.",
+    "tags": [
+      "healthcare AI",
+      "clinical",
+      "bias",
+      "governance"
+    ]
+  },
+  {
+    "title": "FDA — Good Machine Learning Practice for Medical Device Development",
+    "url": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles",
+    "snippet": "Guiding principles for building and monitoring machine-learning-enabled medical devices.",
+    "content": "Representative data and independent test sets improve the credibility of model evaluation. Clinical AI teams should consider the performance of the human and device together. Ongoing monitoring helps detect changes that could reduce performance after deployment.",
+    "tags": [
+      "healthcare AI",
+      "medical devices",
+      "validation",
+      "monitoring"
+    ]
+  }
+]

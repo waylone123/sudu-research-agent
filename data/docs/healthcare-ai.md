@@ -1,0 +1,11 @@
+# Healthcare AI and clinical evaluation
+
+Machine learning can help healthcare workers identify patterns in large datasets. Medical imaging systems may flag studies for earlier review, while documentation tools can draft summaries for clinicians to verify. Potential benefits include faster review of selected cases and reduced clerical work. Any gain depends on the workflow, the quality of the inputs, and the amount of human review still required.
+
+Model performance can change across facilities. Differences in patient populations, equipment, data collection, and clinical practices can alter the accuracy of predictions. A tool that improves sensitivity in one location may create alert fatigue elsewhere if false positives increase. Local validation should assess performance across important subgroups and consider the consequences of missing a case and interrupting care unnecessarily.
+
+Privacy and security risks include inappropriate access to patient data, retention of sensitive information by a vendor, and weaknesses in downstream integrations. Health systems can define how patient information is processed, audit access, and restrict which datasets can be shared. Procurement also needs to consider compatibility with existing records systems, service availability, and the cost of maintaining the integration.
+
+Evaluation plans can start with retrospective review and a prospective period in which the model runs without changing patient care. Comparing outputs with clinician assessments can show whether a tool fits local workflows before launch. A later clinical pilot can measure time to review, false alerts, overrides, and the reasons staff accept or reject suggestions. Depending on the intended use, formal regulatory or ethics reviews may also apply.
+
+Ongoing monitoring is needed when patient populations, devices, or treatment practices change. A safe rollout defines roles for handling reports and allows staff to revert to the established workflow if problems arise. The clinical team should know how recommendations were generated and when to use independent judgment. The costs of monitoring, oversight, training, and updates belong in the evaluation alongside accuracy and measurable patient outcomes.

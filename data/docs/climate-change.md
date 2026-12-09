@@ -1,0 +1,11 @@
+# Climate change, mitigation and adaptation
+
+Human activity has increased concentrations of greenhouse gases, adding heat to the climate system. The long-term warming trend raises the probability of some extreme heat events and changes patterns of precipitation in many regions. A local weather event depends on several interacting factors. Attribution studies evaluate how a changing climate affects the probability or intensity of a class of events using observations and models.
+
+Mitigation reduces greenhouse gas emissions or increases removals. In the energy sector this can include efficient buildings, low-emission electricity, and electrification of some end uses. Measures that reduce fossil fuel combustion can also improve air quality. Actual emissions savings depend on the implementation, the energy source, and whether changes in demand offset efficiency gains.
+
+Adaptation reduces exposure and vulnerability to climate hazards. Cities can use heat alerts, shade, trees, and cooling centers to reduce heat-related illness. Flood preparation can include improved drainage, set-back requirements, and restoring floodplains. The benefits depend on where measures are deployed and whether residents and emergency services can use them. Procedures should include people with limited mobility and households without reliable access to cooling.
+
+Costs arise from construction, maintenance, changing land use, and the risk that measures designed for historical conditions become insufficient. A project that protects one site might shift water or heat exposure to another. Decision makers can compare measures under multiple climate scenarios and revise their plans as new observations arrive. Designing adaptable assets can improve their performance across a wider range of conditions.
+
+Useful indicators include local heat exposure, flood frequency, emissions by sector, and the coverage of emergency plans. Progress should be tracked against a documented baseline. Mitigation and adaptation operate on different timescales and can be planned together. For example, building upgrades can improve thermal comfort during heat events and reduce energy use when the equipment and construction details suit the local climate. This combination can help planners develop initiatives that serve both public safety and emissions goals.
