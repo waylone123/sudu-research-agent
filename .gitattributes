@@ -1,0 +1,2 @@
+# Keep CMD line endings in GitHub ZIP downloads as well as Git checkouts.
+start.bat -text whitespace=trailing-space,space-before-tab,cr-at-eol

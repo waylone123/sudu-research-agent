@@ -4,16 +4,40 @@ Research Desk is a source-grounded research assistant for the SuDu AI internship
 
 ## Run locally
 
-Use Python 3.10 or newer. The pinned installation and test suite were verified on Linux with Python 3.10.
+Install Python 3.10 or newer. For a review, use Python 3.10 or 3.12. Clean installs and the automated suite were tested on Linux x86-64 with Python **3.10.22** and **3.12.14**. On GitHub, select **Code → Download ZIP** and extract the entire archive, or clone the repository. The first dependency install needs access to PyPI. The app can then answer from its bundled sources in **Rules mode** without API keys.
 
-~~~sh
+### Windows
+
+1. Install Python from [python.org](https://www.python.org/downloads/windows/). In the installer, make Python available on PATH or install the Python launcher.
+2. Open the extracted folder containing README.md and double-click **start.bat**. It detects a compatible Python via `python` or `py`, creates or reuses `.venv`, and installs the pinned dependencies.
+3. The script opens [http://127.0.0.1:8000](http://127.0.0.1:8000) in your default browser once FastAPI is listening. Keep the command window open while using the app. Press **Ctrl+C** to stop it.
+
+For a manual start in PowerShell from the project folder, use these commands. On systems with only the Python launcher, replace `python` in the first command with `py -3`.
+
+~~~powershell
 python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-uvicorn app.main:app
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m app.launcher
 ~~~
 
-On Windows PowerShell, activate the environment with .venv\Scripts\Activate.ps1. Open [http://localhost:8000](http://localhost:8000) in a browser. Uvicorn starts one worker by default.
+### macOS and Linux
+
+Open a terminal in the extracted project folder and run the following. If needed, use `python3.12` in the first command to select a compatible interpreter. On Debian or Ubuntu, install the matching python3-venv package if Python reports that venv is unavailable.
+
+~~~sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m app.launcher
+~~~
+
+The launcher opens [http://127.0.0.1:8000](http://127.0.0.1:8000) after startup. If the browser does not open automatically, use the URL printed in your terminal. Keep the terminal open during the demo and press **Ctrl+C** to stop.
+
+**Troubleshooting**
+
+- If Python is unavailable in the terminal, check `python --version`, `py -3 --version` on Windows, or `python3 --version` on macOS and Linux.
+- If an old `.venv` was copied from another machine or uses the wrong interpreter, rename it and rerun setup to build a new one.
+- If port 8000 is occupied, add `--port 8010` to the manual launcher command to open a different port.
+- For a server-only start, run `python -m uvicorn app.main:app` with the project's virtual-environment Python.
 
 ### Optional provider settings
 
@@ -102,6 +126,7 @@ RESEARCH_LIVE_TESTS=1 python -m pytest -q -rs tests/test_live_providers.py
 ~~~text
 app/
   main.py        FastAPI, session routes and SSE
+  launcher.py    Local Uvicorn startup and browser opening
   graph.py       LangGraph routing and streaming instrumentation
   state.py       Typed state and message reducer
   memory.py      Successful research context and legacy checkpoint recovery
