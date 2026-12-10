@@ -2,6 +2,14 @@
 
 Research Desk is a source-grounded research assistant for the SuDu AI internship pre-task. Ask a question, follow the LangGraph workflow in the browser, and open each finding’s citation. The bundled web summaries and documents support a complete demo with no API keys.
 
+### Quick Start (Windows)
+
+1. Install Python 3.10 or newer.
+2. On GitHub, click **Code → Download ZIP**, then extract the entire ZIP.
+3. Double-click **[start.bat](start.bat)** in the extracted folder. It installs the dependencies, starts Research Desk, and opens the app in your browser.
+
+The first setup needs internet access to install dependencies. You can try the app in offline mode without an API key.
+
 ## Run locally
 
 Install Python 3.10 or newer. For a review, use Python 3.10 or 3.12. Clean installs and the automated suite were tested on Linux x86-64 with Python **3.10.22** and **3.12.14**. On GitHub, select **Code → Download ZIP** and extract the entire archive, or clone the repository. The first dependency install needs access to PyPI. The app can then answer from its bundled sources in **Rules mode** without API keys.
