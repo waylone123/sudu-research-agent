@@ -754,7 +754,7 @@ async function initialize() {
     api("/health").then(({mode, search}) => {
       $("mode").dataset.ready = "true";
       $("mode-label").textContent = mode === "llm" ? "LLM mode" : "Rules mode";
-      $("mode").title = (mode === "llm" ? "OpenAI with rules fallback" : "Deterministic rules") +
+      $("mode").title = (mode === "llm" ? "Language model with rules fallback" : "Deterministic rules") +
         (search === "tavily" ? " · Tavily with offline fallback" : " · Offline web corpus");
     }),
     refreshThreads(),

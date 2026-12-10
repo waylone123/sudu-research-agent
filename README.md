@@ -53,6 +53,8 @@ Copy .env.example to .env. Restart the server after editing it.
 
 | Setting | Behavior |
 |---|---|
+| GEMINI_API_KEY | Enables Gemini for search phrase suggestions and evidence ordering. When set, Gemini takes precedence over OpenAI. API errors or unusable responses fall back to rules. |
+| GEMINI_MODEL | Defaults to gemini-3.1-flash-lite. Choose an available Gemini text model that supports JSON output. |
 | OPENAI_API_KEY | Enables OpenAI search-phrase suggestions with successful follow-up context, plus evidence ordering. An unavailable provider or malformed model output falls back to deterministic rules. |
 | OPENAI_MODEL | Defaults to gpt-4o-mini. Use a Chat Completions model that supports JSON object mode. |
 | TAVILY_API_KEY | Enables Tavily web search. Missing credentials, empty results, and provider errors fall back to bundled web summaries. |
@@ -62,6 +64,8 @@ Copy .env.example to .env. Restart the server after editing it.
 The badge in the upper right shows the configured rules or LLM mode. Chat warnings identify model fallback. The source cards and tool details identify offline, Tavily, and document evidence. Keep keys in the server environment or the ignored .env file.
 
 Rules mode can use live Tavily search. Look for a Tavily source card or a Tavily entry in the web_search tool results to confirm live results arrived. The health endpoint reports the configured provider. A turn warns when configured live search falls back to the offline collection.
+
+To use Gemini, create a key in Google AI Studio, set GEMINI_API_KEY in your local .env, and restart the app. The LLM mode badge indicates that a model key is configured. Check your project's free-tier eligibility and quota before running the demo. Tavily can be configured separately for live web search. [Google AI Studio API keys](https://aistudio.google.com/api-keys) · [Gemini pricing and free tiers](https://ai.google.dev/gemini-api/docs/pricing)
 
 ## Demo
 
@@ -123,7 +127,7 @@ curl -sN http://localhost:8000/api/chat/stream \
   -d '{"thread_id":"curl-demo","message":"What are the benefits of renewable energy?"}'
 ~~~
 
-Pytest covers conditional branches, the reported follow-up sequences, existing checkpoints, citation grounding, persistence, tool exceptions, provider fallback, API validation and SSE. The default suite uses the actual bundled tools and simulates provider responses. With credentials configured, run the opt-in smoke tests to call OpenAI and Tavily directly. Each provider test skips when its key is absent.
+Pytest covers conditional branches, the reported follow-up sequences, existing checkpoints, citation grounding, persistence, tool exceptions, provider fallback, API validation and SSE. The default suite uses the actual bundled tools and simulates provider responses. With credentials configured, run the opt-in smoke tests to call Gemini, OpenAI, and Tavily directly. Each provider test skips when its key is absent.
 
 ~~~sh
 RESEARCH_LIVE_TESTS=1 python -m pytest -q -rs tests/test_live_providers.py
