@@ -83,7 +83,7 @@ def build_graph(settings: Settings, checkpointer=None, registry=None):
     builder = StateGraph(ResearchState)
     for name, node in {
         "planner": partial(plan_research, model=model),
-        "researcher": partial(research, registry=registry),
+        "researcher": partial(research, registry=registry, live_search=bool(settings.tavily_key)),
         "evaluator": evaluate,
         "responder": partial(respond, model=model),
         "error_handler": partial(handle_error, live_search=bool(settings.tavily_key)),

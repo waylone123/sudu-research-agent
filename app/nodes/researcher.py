@@ -8,14 +8,16 @@ from app.topics import detect_topics, keywords
 
 MAX_RETRIES = 2
 TOOL_ERROR = {"code": "tool_failure", "message": "The research tools could not finish. Try this question again."}
+WEB_FALLBACK = "Tavily returned no usable results for at least one search. The agent checked the offline collection instead. If this keeps happening, check your API key, quota, and connection."
 
 
-def research(state: ResearchState, registry: dict) -> dict:
+def research(state: ResearchState, registry: dict, *, live_search: bool = False) -> dict:
     writer = get_stream_writer()
     attempt = state.get("retry_count", 0)
     topic = state["research_topic"]
     plan = state["research_plan"]
     trace_calls: list[dict] = []
+    warnings = list(state.get("warnings", []))
     collected = {tool: list(items) for tool, items in state.get("tool_results", {}).items()}
     successes = 0
     failures = 0
@@ -40,6 +42,9 @@ def research(state: ResearchState, registry: dict) -> dict:
             "duration_ms": round((perf_counter() - started) * 1000, 2),
             "origins": sorted({source["origin"] for source in found or []}),
         }
+        if name == "web_search" and live_search and found is not None and "tavily" not in finished["origins"]:
+            if WEB_FALLBACK not in warnings:
+                warnings.append(WEB_FALLBACK)
         trace_calls.append(finished)
         writer(finished)
         return found
@@ -75,7 +80,6 @@ def research(state: ResearchState, registry: dict) -> dict:
     # Preserve already collected evidence if just the note tool fails.
     sources = ranked if ranked is not None else all_results
     failed = bool(failures and not successes and not sources)
-    warnings = list(state.get("warnings", []))
     if failures and sources:
         warning = "A research tool was unavailable. The answer uses the evidence that was retrieved."
         if warning not in warnings:

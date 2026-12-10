@@ -263,3 +263,45 @@ def test_tavily_can_ground_an_answer_outside_the_offline_corpus(settings, monkey
         assert result["error"] is None
         assert f"{sentence} [1]" in result["answer"]
         assert [(item["origin"], item["url"]) for item in result["sources"]] == [("tavily", url)]
+
+
+@pytest.mark.parametrize("question,title,passage", [
+    (
+        "How do I make a chicken burger?",
+        "Chicken burgers",
+        "Shape the seasoned ground chicken into evenly sized patties. "
+        "Cook each burger until it reaches a safe internal temperature.",
+    ),
+    (
+        "How does wildfire smoke affect asthma?",
+        "Wildfire smoke and health",
+        "Wildfire smoke contains fine particles that can reach deep into the lungs. "
+        "These particles can trigger asthma symptoms and make breathing more difficult.",
+    ),
+])
+def test_tavily_cites_contiguous_context_for_questions_outside_corpus(settings, monkeypatch, question, title, passage):
+    url = "https://example.org/research-source"
+
+    def search(endpoint, **_):
+        return httpx.Response(200, request=httpx.Request("POST", endpoint), json={"results": [
+            {"title": title, "url": url, "content": passage, "score": 0.86},
+        ]})
+
+    monkeypatch.setattr(httpx, "post", search)
+    with ResearchRuntime(replace(settings, tavily_key="test-key")) as runtime:
+        result = runtime.turn("live-context", question)
+    assert result["error"] is None and not result["warnings"]
+    assert f"{passage} [1]" in result["answer"]
+    assert [(item["origin"], item["url"]) for item in result["sources"]] == [("tavily", url)]
+
+
+def test_tavily_fallback_explains_missing_online_evidence(settings, monkeypatch):
+    def rejected(endpoint, **_):
+        return httpx.Response(401, request=httpx.Request("POST", endpoint), text="raw provider error")
+
+    monkeypatch.setattr(httpx, "post", rejected)
+    with ResearchRuntime(replace(settings, tavily_key="test-key")) as runtime:
+        result = runtime.turn("fallback", "How do I make a chicken burger?")
+    assert result["error"]["code"] == "no_results"
+    assert len(result["warnings"]) == 1 and "offline collection" in result["warnings"][0]
+    assert "raw provider error" not in str(result)

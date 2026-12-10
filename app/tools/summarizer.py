@@ -1,4 +1,5 @@
 """Deduplicate retrieved passages and select verbatim, query-relevant notes."""
+from itertools import pairwise
 import re
 
 from app.relevance import concept_terms
@@ -35,6 +36,26 @@ def summarize(results: list[Source]) -> list[Source]:
     return list(unique.values())
 
 
+def evidence_passages(source: Source, required: set[str]) -> list[str]:
+    sentences = [
+        sentence.strip()
+        for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])|\n+", source["content"])
+        if sentence.strip()
+    ]
+    if source["origin"] == "tavily" and required:
+        # A web excerpt can name the subject in one sentence and report the
+        # result in the next. Cite the contiguous pair to retain the context.
+        pairs = []
+        for first, second in pairwise(sentences):
+            first_terms, second_terms = concept_terms(first), concept_terms(second)
+            if required <= (first_terms | second_terms) and not (
+                required <= first_terms or required <= second_terms
+            ):
+                pairs.append(f"{first} {second}")
+        return sentences + pairs
+    return sentences
+
+
 def evidence_notes(
     sources: list[Source], query: str, focus: str, limit: int = 4, scope: tuple[str, ...] = (),
 ) -> list[tuple[Source, str]]:
@@ -43,9 +64,7 @@ def evidence_notes(
     aspects = FOCUS_TERMS.get(focus, frozenset())
     candidates = []
     for source in sources:
-        sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])|\n+", source["content"])
-        for sentence in sentences:
-            sentence = sentence.strip()
+        for sentence in evidence_passages(source, required):
             if len(sentence) < 38 or len(sentence) > 650:
                 continue
             if required and not required <= concept_terms(sentence):

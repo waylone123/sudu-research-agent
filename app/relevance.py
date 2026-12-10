@@ -58,6 +58,7 @@ def concept_terms(text: str) -> set[str]:
 def question_scope(question: str, topics: Iterable[str] = ()) -> list[str]:
     """Keep requested outcomes or constraints after removing the named subject and question framing."""
     text = normalized_query(question)
+    text = re.sub(r"^how (?:do|can|should) (?:i|we|you) (?:make|build|create|train|develop)\b", " ", text)
     text = re.sub(r"\bto (?:make|build|create|train|develop)\b", " ", text)
     text = re.sub(r"^(?:please )?(?:make|build|create|train|develop)\b", " ", text)
     topics = tuple(topics)

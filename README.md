@@ -53,6 +53,8 @@ Copy .env.example to .env. Restart the server after editing it.
 
 The badge in the upper right shows the configured rules or LLM mode. Chat warnings identify model fallback. The source cards and tool details identify offline, Tavily, and document evidence. Keep keys in the server environment or the ignored .env file.
 
+Rules mode can use live Tavily search. Look for a Tavily source card or a Tavily entry in the web_search tool results to confirm live results arrived. The health endpoint reports the configured provider. A turn warns when configured live search falls back to the offline collection.
+
 ## Demo
 
 1. Click **Electric vehicles** or ask “What are the benefits of electric vehicles?”
